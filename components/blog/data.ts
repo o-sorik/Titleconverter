@@ -254,13 +254,13 @@ export const blogArticles: Article[] = [
   },
   {
     slug: "ap-title-capitalization-basics",
-    title: "AP Style: When to Capitalize Titles and Jobs",
+    title: "AP Title Case: Capitalization Rules for Headlines",
     excerpt:
-      "Keep newsroom copy sharp with quick AP capitalization rules for professions and honorifics.",
+      'AP uses sentence case for news headlines and title case for books, films and songs. See the four-letter rule, "To" before verbs, and job titles.',
     categoryId: "journalism",
     author: "Nadia Ross",
-    updatedAt: "2026-08-24",
-    readTime: "4 min read",
+    updatedAt: "2026-12-24",
+    readTime: "5 min read",
     image: "/images/blog/generated/ap-typewriter-cover.webp",
   },
   {

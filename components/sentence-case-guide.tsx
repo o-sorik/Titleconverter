@@ -199,7 +199,7 @@ export function SentenceCaseGuide() {
                     AP writes news headlines in sentence case: only the first word and proper nouns are capitalized, and the
                     first word after a colon is always uppercase (<SourceLink href={SENTENCE_CASE_SOURCES.apHeadlines}>AP Stylebook</SourceLink>).
                     Titles of books and films still take title case, as explained in{" "}
-                    <InlineLink href="/blog/ap-title-capitalization-basics">AP Style Headlines: Capitalization Rules</InlineLink>
+                    <InlineLink href="/blog/ap-title-capitalization-basics">AP Title Case: Capitalization Rules for Headlines</InlineLink>
                 </P>
 
                 <H3 grouping>Why did product interfaces move to sentence case?</H3>
