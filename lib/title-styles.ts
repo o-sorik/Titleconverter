@@ -71,7 +71,7 @@ export const STYLE_RULE_SUMMARY: Record<TitleCaseStyle, string> = {
     chicago:
         "Capitalizes prepositions with 5+ letters (18th ed.); keeps 4-letter and shorter prepositions lowercase.",
     mla: "Lowercases all prepositions regardless of length, the same rule as Standard.",
-    apa: "Capitalizes prepositions and conjunctions with 4+ letters; lowercases shorter ones in the middle.",
+    apa: "Capitalizes prepositions and conjunctions with 4+ letters; lowercases shorter ones, even at the end of a title.",
 }
 
 export function getTitleStyle(id: TitleCaseStyle): TitleStyleOption | undefined {

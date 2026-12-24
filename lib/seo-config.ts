@@ -48,7 +48,7 @@ export const HOME_PAGE_CONFIG: SeoPageConfig = {
         },
         {
             question: "Which words should be capitalized in title case?",
-            answer: "In title case, capitalize nouns, pronouns, verbs, adjectives, and adverbs. Lowercase articles (a, an, the), coordinating conjunctions (and, but, or), and short prepositions (in, on, at). Always capitalize the first and last word."
+            answer: "In title case, capitalize nouns, pronouns, verbs, adjectives, and adverbs. Lowercase articles (a, an, the), coordinating conjunctions (and, but, or), and short prepositions (in, on, at). Always capitalize the first word, and in AP, Chicago and MLA the last one too."
         },
         {
             question: "Is 'the' capitalized in a title?",
@@ -80,7 +80,7 @@ export const HOME_PAGE_CONFIG: SeoPageConfig = {
         },
         {
             question: "Should prepositions always stay lowercase?",
-            answer: "Not always. Most short prepositions are lowercased in the middle of a title, but they are capitalized when they are the first or last word."
+            answer: "Not always. Most short prepositions are lowercased in the middle of a title, but they are capitalized as the first word and, in AP, Chicago and MLA, as the last word."
         },
         {
             question: "When should I use title case vs sentence case?",

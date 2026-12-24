@@ -201,9 +201,21 @@ export const EXAMPLES = {
   },
   // A20–A22: positions
   firstWord: same("of mice and men", "Of Mice and Men"),
-  lastWord: same("the world we live in", "The World We Live In"),
+  lastWord: {
+    input: "the world we live in",
+    ap: "The World We Live In",
+    apa: "The World We Live in",
+    chicago: "The World We Live In",
+    mla: "The World We Live In",
+  },
   colon: same("title case rules: a practical guide", "Title Case Rules: A Practical Guide"),
-  noObject: same("freedom from, freedom to", "Freedom From, Freedom To"),
+  noObject: {
+    input: "freedom from, freedom to",
+    ap: "Freedom From, Freedom To",
+    apa: "Freedom From, Freedom to",
+    chicago: "Freedom From, Freedom To",
+    mla: "Freedom From, Freedom To",
+  },
   noObjectQuestion: same("where are you from, really", "Where Are You From, Really"),
   // A24–A26: roles and compounds
   phrasalVerb: same("set up a blog today", "Set Up a Blog Today"),
@@ -217,7 +229,13 @@ export const EXAMPLES = {
     mla: "Life since the War",
   },
   sinceClause: same("everything changed since we met", "Everything Changed Since We Met"),
-  thanClause: same("more than i bargained for", "More Than I Bargained For"),
+  thanClause: {
+    input: "more than i bargained for",
+    ap: "More Than I Bargained For",
+    apa: "More Than I Bargained for",
+    chicago: "More Than I Bargained For",
+    mla: "More Than I Bargained For",
+  },
   thanPreposition: {
     input: "more than one path",
     ap: "More Than One Path",

@@ -76,7 +76,7 @@ describe("RULES_GUIDE_EXAMPLES", () => {
   // titles all four published guides agree on.
   test("single-output examples read the same in all four guides", () => {
     const singleOutput = [
-      "article", "phrasalVerb", "firstWord", "subtitle", "lastWord",
+      "article", "phrasalVerb", "firstWord", "subtitle",
       "hyphenated", "stepByStep", "irregular", "acronyms", "allCaps", "mixedCaps",
     ] as const
     for (const id of singleOutput) {
@@ -138,7 +138,7 @@ describe("ENGINE_REASON_SAMPLES", () => {
 
 describe("page copy", () => {
   test("lists the seven shared rules", () => {
-    expect(UNIVERSAL_RULES).toHaveLength(7)
+    expect(UNIVERSAL_RULES).toHaveLength(6)
   })
 
   test("cites a source for each published guide", () => {

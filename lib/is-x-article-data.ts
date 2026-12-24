@@ -79,7 +79,7 @@ export const IS_X_ARTICLES: IsXArticle[] = [
     edgeCasesBody: `A few situations where the standard rules shift:`,
     edgeCaseItems: [
       `"With" as the first word. Every style guide agrees: capitalize the first word of a title, no exceptions. "With Great Power Comes Great Responsibility" — ✓ (all styles).`,
-      `"With" as the last word. AP, APA, Chicago, and MLA all require capitalizing the last word of a title. "The Team I Work With" — ✓ (all styles).`,
+      `"With" as the last word. AP, Chicago, and MLA capitalize the last word of any title, and APA capitalizes "with" for its four letters. "The Team I Work With" — ✓ (all styles).`,
       `"With" after a colon or dash. Most style guides treat the word after a colon as the start of a new title segment. Capitalize "with" after a colon in all styles. "Remote Work: With the Right Tools, It's Easy" — ✓.`,
       `"With" in a hyphenated compound. If "with" appears in a hyphenated word in a title (rare), capitalize it in AP and APA. Chicago and MLA lowercase it.`,
     ],
@@ -279,7 +279,7 @@ export const IS_X_ARTICLES: IsXArticle[] = [
     edgeCasesBody: `A few situations where the standard rules shift:`,
     edgeCaseItems: [
       `"And" as the first word. Every style guide requires capitalizing the first word of a title. If "and" is your first word – unusual but possible in creative titles – capitalize it. "And Then There Were None" — ✓.`,
-      `"And" as the last word. All four guides require capitalizing the last word. If your title ends in "and" (rare), capitalize it.`,
+      `"And" as the last word. AP, Chicago, and MLA capitalize the last word of a title whatever it is, so a title that ends in "and" (rare) ends on a capital.`,
       `The "&" symbol vs. the word "and." When you use the ampersand symbol (&) instead of spelling out "and," you're using a stylistic choice rather than a word. For consistency and clarity, spell out "and" and lowercase it in the middle of your title.`,
       `"And" after a colon or dash. If "and" appears right after a colon or dash – separating a main title from a subtitle – it's treated as the first word of a new segment. Capitalize it. "Cooking Basics: And Why It Matters" — capitalize "and."`,
     ],
@@ -425,7 +425,7 @@ export const IS_X_ARTICLES: IsXArticle[] = [
     edgeCaseItems: [
       `Phrasal verbs in titles: the contested territory. Common phrasal verbs with "in" include: sign in, log in, check in, fill in, move in, dive in, tune in. The solution: pick your guide and document it. AP/Chicago capitalize "In"; APA/MLA keep it lowercase.`,
       `"In" as the first word of a title. Every style guide agrees: capitalize the first word of a title. "In the Beginning" capitalizes "In" regardless of which style guide you follow.`,
-      `"In" as the last word of a title. All four guides require capitalizing the last word. If your title ends in "in," capitalize it. This overrides all other rules.`,
+      `"In" as the last word of a title. AP, Chicago, and MLA capitalize it: "The World We Live In." APA has no last-word rule and keeps it lowercase, unless "in" belongs to the verb, as in "How to Log In."`,
       `"In" after a colon or dash. Treat text after a colon as a new title segment. If "in" starts this segment, capitalize it. "How to Build an App: In 30 Days or Less" — capitalize "In."`,
     ],
     faqItems: [
@@ -499,7 +499,7 @@ export const IS_X_ARTICLES: IsXArticle[] = [
     edgeCasesBody: `A few situations where the standard rules shift:`,
     edgeCaseItems: [
       `"From" as the first word of a title. All style guides capitalize the first word of a title regardless of part of speech or length. "From the Ashes: A Story of Renewal" — ✓ (all styles). "From Russia With Love" — ✓ (all styles).`,
-      `"From" as the last word of a title. All four major style guides capitalize the last word of a title, so if "from" ends your title, capitalize it in every style.`,
+      `"From" as the last word of a title. AP, Chicago, and MLA capitalize the last word of a title, and APA capitalizes "from" for its four letters, so the result is the same in every style.`,
       `"From" in date ranges. Titles sometimes include date ranges using "from...to" construction. In this context, "from" is still a preposition – capitalize in AP and APA, lowercase in Chicago and MLA. "Sales Data From 2015 to 2020" — ✓ (AP, APA).`,
       `"From" after a colon. When a colon introduces a subtitle, the first word after the colon is treated as a new title segment and capitalized in all guides. "The History of Science: From Alchemy to Modern Chemistry" — ✓.`,
     ],
@@ -835,7 +835,7 @@ export const IS_X_ARTICLES: IsXArticle[] = [
     edgeCasesBody: `A few situations where the standard rules shift:`,
     edgeCaseItems: [
       `"Between" as the first word of a title. All style guides capitalize the first word of a title regardless of part of speech or length. "Between the Lines: A Reading Guide" — ✓ (all styles).`,
-      `"Between" as the last word of a title. Most style guides require capitalizing the last word of a title, regardless of length or part of speech. "The Secrets We Keep Between" — ✓ (all styles).`,
+      `"Between" as the last word of a title. AP, Chicago, and MLA capitalize the last word of a title, and APA capitalizes "between" by length. "The Secrets We Keep Between" — ✓ (all styles).`,
       `"Between" in date or range expressions. Titles sometimes express ranges using "between...and" construction. In this context, "between" is a preposition showing range boundaries – capitalize it in AP, APA, and Chicago; lowercase in MLA. "Historical Data Between 1950 and 2000" — ✓ (AP, APA, Chicago).`,
       `"Between" after a colon or dash. When a colon introduces a subtitle, the first word after the colon is treated as a new title segment. Capitalize "between" after a colon in all styles. "Relationships: Between Conflict and Connection" — ✓.`,
     ],

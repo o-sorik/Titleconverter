@@ -205,7 +205,7 @@ describe('rules checked against the style manuals (2026-10-20)', () => {
         ['what to do if it rains', 'chicago', 'What to Do If It Rains'],
         ['what to do if it rains', 'mla', 'What to Do If It Rains'],
         ['what to do if it rains', 'standard', 'What to Do If It Rains'],
-        ['if you asked me to', 'apa', 'If You Asked Me To'],
+        ['if you asked me to', 'apa', 'If You Asked Me to'],
         ['as if', 'ap', 'As If'],
         ['life: if only', 'apa', 'Life: If Only'],
         // Inside a compound "if" is a noun, not a conjunction.

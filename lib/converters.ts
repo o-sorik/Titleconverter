@@ -192,22 +192,35 @@ const PHRASAL_VERB_PAIRS = new Set([
 ]);
 
 /**
- * AP only. The AP Stylebook capitalizes both parts of a phrasal verb in a
- * composition title ("What To Look For in a Mate"). A closed list: "for" and
- * "up" after most other verbs are ordinary prepositions.
+ * Verb + adverb pairs matched with their -ing and -ed forms ("Growing Up"). The
+ * particle is an adverb here, so every guide capitalizes it. A closed list: "up"
+ * after most other verbs can be an ordinary preposition.
  */
-const AP_PHRASAL_VERB_PAIRS = new Set([
+const INFLECTED_PHRASAL_VERB_PAIRS = new Set([
     "dress up",
     "end up",
     "follow up",
     "give up",
     "grow up",
-    "look for",
     "show up",
     "slow down",
     "speed up",
     "warm up",
 ]);
+
+/**
+ * AP only. The AP Stylebook capitalizes both parts of a phrasal verb even when
+ * the second one is a preposition: "What To Look For in a Mate".
+ */
+const AP_PHRASAL_VERB_PAIRS = new Set(["look for"]);
+
+/**
+ * APA only. Prepositions that stay lowercase as the last word of a title. APA's
+ * exceptions for short words name the first word and the word after a break, not
+ * the last one. "Up" and "off" are left out: at the end of a title they are
+ * nearly always adverbs ("What's Up").
+ */
+const APA_FINAL_PREPOSITIONS = new Set(["as", "at", "by", "for", "in", "of", "on", "per", "to", "via"]);
 
 /**
  * AP only. Base verbs that are not also everyday nouns, adjectives or names, so
@@ -633,6 +646,17 @@ function toPascalCase(text: string): string {
     return joinCamelWords(tokenizeIdentifierWords(text), capitalize);
 }
 
+/** The dash and end marks after which APA starts a title again. */
+const APA_BREAK = /[—?!]/;
+
+function matchesVerbPair(pairs: Set<string>, verb: string, particle: string): boolean {
+    return stemCandidates(verb).some((stem) => pairs.has(`${stem} ${particle}`));
+}
+
+function isPhrasalVerbPair(verb: string, particle: string): boolean {
+    return PHRASAL_VERB_PAIRS.has(`${verb} ${particle}`) || matchesVerbPair(INFLECTED_PHRASAL_VERB_PAIRS, verb, particle);
+}
+
 /**
  * Whether the "to" at this position marks an infinitive. When the next word can
  * be a noun as well ("to work", "to love") and nothing before "to" settles it,
@@ -686,12 +710,27 @@ function buildTitleTransforms(text: string, style: TitleCaseStyle): TitleWordTra
             return { word: token.word, converted: capitalize(lower), reason: "First word is always capitalized", type: "capitalized", start: token.start, end: token.end };
         }
 
+        const isParticle =
+            prevToken !== null &&
+            !inHyphenCompound &&
+            ((ADVERBIAL_PARTICLES.has(lower) && looksVerbLike(prevToken.word)) || isPhrasalVerbPair(lowerWords[i - 1], lower));
+
+        if (isLast && style === "apa" && !inHyphenCompound && !isParticle && APA_FINAL_PREPOSITIONS.has(lower) && !APA_BREAK.test(betweenPrevAndCurrent) && !followsColon) {
+            return { word: token.word, converted: lower, reason: "APA style: a short preposition stays lowercase, even as the last word", type: "lowercased", start: token.start, end: token.end };
+        }
+
         if (isLast) {
             return { word: token.word, converted: capitalize(lower), reason: "Last word is always capitalized", type: "capitalized", start: token.start, end: token.end };
         }
 
         if (followsColon) {
             return { word: token.word, converted: capitalize(lower), reason: "First word after colon is capitalized", type: "capitalized", start: token.start, end: token.end };
+        }
+
+        // APA restarts a title after an em dash and after end punctuation. A period is
+        // left out: it is far more often an abbreviation ("Dr. and Mrs.").
+        if (style === "apa" && APA_BREAK.test(betweenPrevAndCurrent)) {
+            return { word: token.word, converted: capitalize(lower), reason: "APA style: first word after a dash, question mark or exclamation point", type: "capitalized", start: token.start, end: token.end };
         }
 
         // Legal "v." (Brown v. Board of Education) abbreviates versus. Only the
@@ -738,11 +777,11 @@ function buildTitleTransforms(text: string, style: TitleCaseStyle): TitleWordTra
             return { word: token.word, converted: capitalize(lower), reason: "Adverbial particle after verb", type: "capitalized", start: token.start, end: token.end };
         }
 
-        if (prevToken && !inHyphenCompound && style === "ap" && stemCandidates(lowerWords[i - 1]).some((verb) => AP_PHRASAL_VERB_PAIRS.has(`${verb} ${lower}`))) {
+        if (prevToken && !inHyphenCompound && style === "ap" && matchesVerbPair(AP_PHRASAL_VERB_PAIRS, lowerWords[i - 1], lower)) {
             return { word: token.word, converted: capitalize(lower), reason: "AP style: both parts of a phrasal verb are capitalized", type: "capitalized", start: token.start, end: token.end };
         }
 
-        if (prevToken && PHRASAL_VERB_PAIRS.has(`${lowerWords[i - 1]} ${lower}`)) {
+        if (prevToken && (PHRASAL_VERB_PAIRS.has(`${lowerWords[i - 1]} ${lower}`) || isParticle)) {
             return { word: token.word, converted: capitalize(lower), reason: "Phrasal verb particle", type: "capitalized", start: token.start, end: token.end };
         }
 

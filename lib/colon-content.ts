@@ -72,10 +72,10 @@ export const COLON_LIMITS = {
     converter: "The end of the party was signaled by an abrupt silence: the generator had run out of gas.",
     correct: "The end of the party was signaled by an abrupt silence: The generator had run out of gas.",
   },
-  /** APA capitalizes the first word after an em dash in a heading; the converter keeps it lowercase. */
-  apaDash: {
-    input: "to transform, to communicate, to play—the experimenting community in action",
-    converter: "To Transform, to Communicate, to Play—the Experimenting Community in Action",
-    correct: "To Transform, to Communicate, to Play—The Experimenting Community in Action",
-  },
+}
+
+/** APA capitalizes the first word after an em dash in a title; the other guides do not. */
+export const APA_DASH = {
+  input: "to transform, to communicate, to play—the experimenting community in action",
+  output: "To Transform, to Communicate, to Play—The Experimenting Community in Action",
 }

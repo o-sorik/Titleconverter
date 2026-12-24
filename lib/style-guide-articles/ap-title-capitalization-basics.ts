@@ -31,7 +31,7 @@ export const AP_TITLE_CAPITALIZATION_BASICS_ARTICLE: WritingTipsArticle = {
     {
       question: "Is AP title case the same as APA title case?",
       answer:
-        "Nearly. Both capitalize words of four or more letters and lowercase short articles, conjunctions and prepositions. They differ on \"to\" before a verb, which AP capitalizes and APA does not.",
+        "Nearly. Both capitalize words of four or more letters and lowercase short articles, conjunctions and prepositions. They differ on \"to\" before a verb, which AP capitalizes and APA does not, and on a short preposition at the end of a title: \"The World We Live In\" in AP, \"The World We Live in\" in APA.",
     },
     {
       question: "Are job titles capitalized in AP style?",
