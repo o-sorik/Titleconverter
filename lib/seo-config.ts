@@ -76,7 +76,7 @@ export const HOME_PAGE_CONFIG: SeoPageConfig = {
         },
         {
             question: "Is 'to' capitalized in infinitives like 'How to Write'?",
-            answer: "Usually 'to' remains lowercase in title case when used as an infinitive marker. Example: 'How to Write Better Headlines.'"
+            answer: "In APA, Chicago and MLA, no: 'How to Write Better Headlines.' AP style capitalizes it: 'How To Write Better Headlines.'"
         },
         {
             question: "Should prepositions always stay lowercase?",

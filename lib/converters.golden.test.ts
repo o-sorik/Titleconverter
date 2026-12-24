@@ -200,7 +200,7 @@ describe('rules checked against the style manuals (2026-10-20)', () => {
         // APA lowercases "short conjunctions (e.g., ... if ...)"; AP capitalizes
         // conjunctions of four or more letters. Chicago and MLA cap every
         // subordinating conjunction.
-        ['what to do if it rains', 'ap', 'What to Do if It Rains'],
+        ['what to do if it rains', 'ap', 'What To Do if It Rains'],
         ['what to do if it rains', 'apa', 'What to Do if It Rains'],
         ['what to do if it rains', 'chicago', 'What to Do If It Rains'],
         ['what to do if it rains', 'mla', 'What to Do If It Rains'],

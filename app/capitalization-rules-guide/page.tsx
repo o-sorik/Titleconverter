@@ -317,13 +317,13 @@ export default async function CapitalizationRulesGuidePage({ searchParams }: Rul
                     </P>
                     <Example id="phrasalVerb" />
 
-                    <H4>&ldquo;To&rdquo; stays lowercase as a preposition and as an infinitive</H4>
+                    <H4>&ldquo;To&rdquo; before a verb is capitalized only in AP</H4>
                     <P>
-                        Inside a title, &ldquo;to&rdquo; is lowercase in all four guides, whether it points somewhere or marks an
-                        infinitive. Only the first and last positions give it a capital. More examples:{" "}
+                        As a preposition, &ldquo;to&rdquo; is lowercase inside a title in all four guides. Before a verb the guides
+                        split: AP capitalizes it, while APA, Chicago and MLA keep it lowercase. More examples:{" "}
                         <InlineLink href="/blog/to-capitalized-in-title-case">Is &ldquo;To&rdquo; Capitalized in Title Case? Infinitive vs Preposition</InlineLink>
                     </P>
-                    <Example id="infinitive" />
+                    <StyleOutputs id="infinitive" focus={focus} />
 
                     <H3 grouping>What happens at the edges of a title?</H3>
                     <P>Position outranks part of speech in all four guides: no word at an edge of a title stays lowercase.</P>

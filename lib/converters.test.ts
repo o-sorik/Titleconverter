@@ -458,3 +458,41 @@ describe('explainWords', () => {
         expect(explainWords('', 'title')).toEqual([])
     })
 })
+
+describe('AP capitalizes "to" in infinitives and both parts of a phrasal verb', () => {
+    const ap = (text: string) => convert(text, 'title', { titleStyle: 'ap' })
+
+    // The first two are the examples AP's composition titles entry gives, as
+    // quoted by NC State and Missouri State.
+    test.each([
+        ['what i want to be when i grow up', 'What I Want To Be When I Grow Up'],
+        ['what to look for in a mate', 'What To Look For in a Mate'],
+        ['how to give feedback to colleagues', 'How To Give Feedback to Colleagues'],
+        ['nothing to lose', 'Nothing To Lose'],
+        ['how to dance at wedding parties', 'How To Dance at Wedding Parties'],
+        ['to build or not to build it', 'To Build or Not To Build It'],
+        ['why it is time to give up on email', 'Why It Is Time To Give Up on Email'],
+    ])('%s', (input, expected) => {
+        expect(ap(input)).toBe(expected)
+        expect(ap(expected)).toBe(expected)
+    })
+
+    test.each([
+        'Mission to Moscow',
+        'A Journey to the Beyond',
+        'A Guide to Working From Home',
+        'From Farm to Table in a Day',
+        'Back to Work After a Break',
+        'A Letter to My Mother',
+        'A Life of Eating Chocolate for Stamina',
+        'Unit-to-Unit Differential',
+    ])('leaves the preposition alone: %s', (title) => {
+        expect(ap(title)).toBe(title)
+        expect(ap(title.toLowerCase())).toBe(title)
+    })
+
+    test.each(['standard', 'apa', 'chicago', 'mla'] as const)('%s keeps the infinitive "to" lowercase', (titleStyle) => {
+        expect(convert('what i want to be when i grow up', 'title', { titleStyle })).toBe('What I Want to Be When I Grow Up')
+        expect(convert('how to write a headline', 'title', { titleStyle })).toBe('How to Write a Headline')
+    })
+})

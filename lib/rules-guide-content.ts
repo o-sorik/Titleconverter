@@ -150,10 +150,10 @@ export const DISAGREEMENT_ROWS: DisagreementRow[] = [
     probe: "what if we tried",
     verdicts: { ap: "Lowercase", apa: "Lowercase", mla: "Capitalize", chicago: "Capitalize" },
   },
-  { wordType: "\"To\" before a verb", word: "to", probe: "how to write a headline", verdicts: ALL_LOWERCASE },
+  { wordType: "\"To\" before a verb", word: "to", probe: "how to write a headline", verdicts: { ap: "Capitalize", apa: "Lowercase", mla: "Lowercase", chicago: "Lowercase" } },
   { wordType: "Second part of a hyphenated compound", word: "report", probe: "self-report measures in clinical research", verdicts: ALL_CAPITALIZE },
   { wordType: "Word after a colon", word: "a", probe: "title case rules: a practical guide", verdicts: ALL_CAPITALIZE },
-  { wordType: "Last word", word: "in", probe: "something to believe in", verdicts: ALL_CAPITALIZE },
+  { wordType: "Last word", word: "in", probe: "the world we live in", verdicts: ALL_CAPITALIZE },
 ]
 
 export type ExampleId =
@@ -220,13 +220,13 @@ export const RULES_GUIDE_EXAMPLES: Record<ExampleId, GuidanceExample> = {
   },
   conjunction: {
     caseLabel: "Subordinating conjunction",
-    input: "what to do if it rains",
+    input: "wait and see if it rains",
     outputs: {
-      standard: "What to Do If It Rains",
-      ap: "What to Do if It Rains",
-      apa: "What to Do if It Rains",
-      mla: "What to Do If It Rains",
-      chicago: "What to Do If It Rains",
+      standard: "Wait and See If It Rains",
+      ap: "Wait and See if It Rains",
+      apa: "Wait and See if It Rains",
+      mla: "Wait and See If It Rains",
+      chicago: "Wait and See If It Rains",
     },
     whyItMatters: "Chicago and MLA capitalize every subordinating conjunction. AP and APA go by length, so the two-letter \"if\" stays lowercase.",
   },
@@ -247,12 +247,12 @@ export const RULES_GUIDE_EXAMPLES: Record<ExampleId, GuidanceExample> = {
     input: "how to write a headline",
     outputs: {
       standard: "How to Write a Headline",
-      ap: "How to Write a Headline",
+      ap: "How To Write a Headline",
       apa: "How to Write a Headline",
       mla: "How to Write a Headline",
       chicago: "How to Write a Headline",
     },
-    whyItMatters: "\"To\" stays lowercase inside the title in every guide.",
+    whyItMatters: "AP is the only guide of the four that capitalizes \"to\" before a verb.",
   },
   firstWord: {
     caseLabel: "Small word in first position",
@@ -280,13 +280,13 @@ export const RULES_GUIDE_EXAMPLES: Record<ExampleId, GuidanceExample> = {
   },
   lastWord: {
     caseLabel: "Preposition in last position",
-    input: "something to believe in",
+    input: "the world we live in",
     outputs: {
-      standard: "Something to Believe In",
-      ap: "Something to Believe In",
-      apa: "Something to Believe In",
-      mla: "Something to Believe In",
-      chicago: "Something to Believe In",
+      standard: "The World We Live In",
+      ap: "The World We Live In",
+      apa: "The World We Live In",
+      mla: "The World We Live In",
+      chicago: "The World We Live In",
     },
     whyItMatters: "The last word is capitalized whatever it is.",
   },
@@ -414,7 +414,7 @@ export const ANATOMY_RULES: { rule: string; differsByStyle: boolean }[] = [
   { rule: "Noun", differsByStyle: false },
   { rule: "After a colon", differsByStyle: false },
   { rule: "Noun", differsByStyle: false },
-  { rule: "Infinitive \"to\"", differsByStyle: false },
+  { rule: "Preposition \"to\"", differsByStyle: false },
   { rule: "Verb", differsByStyle: false },
   { rule: "Last word", differsByStyle: false },
 ]

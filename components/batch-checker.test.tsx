@@ -89,8 +89,9 @@ describe("results", () => {
     test("re-checks for the picked style without a button", () => {
         const html = renderToStaticMarkup(<BatchChecker initialInput={BATCH_EXAMPLE} initialTitleStyle="ap" />)
 
-        // AP capitalizes "Between" (4+ letters), so that line is already right.
-        expect(text(html)).toContain("5 of 8 need a fix for AP title case")
+        // AP capitalizes "Between" (4+ letters), so that line is already right, and
+        // wants "How To Train", which Standard leaves alone.
+        expect(text(html)).toContain("6 of 8 need a fix for AP title case")
         expect(text(html)).not.toContain("Difference between")
     })
 
