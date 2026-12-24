@@ -81,7 +81,7 @@ export const WRITING_TIPS_ARTICLES: WritingTipsArticle[] = [
         blocks: [
           {
             type: "paragraph",
-            text: "Articles, coordinating conjunctions, short prepositions and the *to* of an infinitive stay lowercase in a title, unless they are the first or last word. What counts as short depends on the style guide: AP and APA lowercase prepositions of up to three letters, Chicago up to four, and MLA lowercases prepositions of any length.",
+            text: "Articles, coordinating conjunctions and short prepositions stay lowercase in a title, unless they are the first or last word. So does the *to* of an infinitive, except in AP style. What counts as short depends on the style guide: AP and APA lowercase prepositions of up to three letters, Chicago up to four, and MLA lowercases prepositions of any length.",
           },
           {
             type: "paragraph",
@@ -102,7 +102,7 @@ export const WRITING_TIPS_ARTICLES: WritingTipsArticle[] = [
               `**Articles** – *a*, *an* and *the*, in every guide: *${EXAMPLES.articleA.ap}*, *${EXAMPLES.articleAn.ap}*.`,
               `**Coordinating conjunctions** – *and*, *but*, *or*, *nor* and *for* in every guide, plus *so* and *yet* in AP, APA and MLA: *${EXAMPLES.pride.ap}*, *${EXAMPLES.sink.ap}*.`,
               "**Short prepositions** – *at*, *by*, *in*, *of*, *on*, *to*, *up* and any other preposition under the guide's length limit: under four letters in AP and APA, under five in Chicago, any length in MLA.",
-              `**To before a verb** – the infinitive marker is lowercase in every guide: *${majorTitle("be")}*.`,
+              `**To before a verb** – lowercase in APA, Chicago and MLA: *${EXAMPLES.infinitive.chicago}*. AP capitalizes it: *${EXAMPLES.infinitive.ap}*. [Is "To" Capitalized in Title Case?](/blog/to-capitalized-in-title-case) covers both uses.`,
             ],
           },
           {

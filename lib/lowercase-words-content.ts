@@ -98,16 +98,16 @@ export function majorTitle(word: string): string {
 
 export const MAJOR_WORD_ROWS: MajorWordRow[] = [
   { word: "is", kind: "verb", title: "What Is Title Case", slug: "is-capitalized-in-title-case" },
-  { word: "am", kind: "verb", title: "Who Am I to Judge", slug: "am-capitalized-in-title-case" },
+  { word: "am", kind: "verb", title: "Here I Am Again", slug: "am-capitalized-in-title-case" },
   { word: "are", kind: "verb", title: "Where Are They Now" },
-  { word: "be", kind: "verb", title: "How to Be a Better Writer" },
-  { word: "do", kind: "verb", title: "What to Do Next" },
+  { word: "be", kind: "verb", title: "Life Can Be Beautiful" },
+  { word: "do", kind: "verb", title: "Why Do We Dream" },
   { word: "it", kind: "pronoun", title: "Make It Count" },
   { word: "its", kind: "possessive", title: "A City and Its People" },
   { word: "my", kind: "possessive", title: "This Is My Story" },
-  { word: "your", kind: "possessive", title: "How to Write Your First Headline", slug: "your-capitalized-in-title-case" },
+  { word: "your", kind: "possessive", title: "Write Your First Headline", slug: "your-capitalized-in-title-case" },
   { word: "not", kind: "adverb", title: "Why Not Start Today" },
-  { word: "too", kind: "adverb", title: "A Story Too Good to Ignore" },
+  { word: "too", kind: "adverb", title: "A Bridge Too Far" },
   { word: "that", kind: "conjunction or pronoun", title: "The Book That Changed My Life", slug: "that-capitalized-in-title-case" },
 ]
 
@@ -179,11 +179,18 @@ export const EXAMPLES = {
   },
   soAdverb: same("why so many titles fail", "Why So Many Titles Fail"),
   ifClause: {
-    input: "what to do if it rains",
-    ap: "What to Do if It Rains",
-    apa: "What to Do if It Rains",
-    chicago: "What to Do If It Rains",
-    mla: "What to Do If It Rains",
+    input: "wait and see if it rains",
+    ap: "Wait and See if It Rains",
+    apa: "Wait and See if It Rains",
+    chicago: "Wait and See If It Rains",
+    mla: "Wait and See If It Rains",
+  },
+  infinitive: {
+    input: "what i want to be when i grow up",
+    ap: "What I Want To Be When I Grow Up",
+    apa: "What I Want to Be When I Grow Up",
+    chicago: "What I Want to Be When I Grow Up",
+    mla: "What I Want to Be When I Grow Up",
   },
   asClause: {
     input: "life as i find it",
@@ -194,12 +201,12 @@ export const EXAMPLES = {
   },
   // A20–A22: positions
   firstWord: same("of mice and men", "Of Mice and Men"),
-  lastWord: same("something to believe in", "Something to Believe In"),
+  lastWord: same("the world we live in", "The World We Live In"),
   colon: same("title case rules: a practical guide", "Title Case Rules: A Practical Guide"),
   noObject: same("freedom from, freedom to", "Freedom From, Freedom To"),
   noObjectQuestion: same("where are you from, really", "Where Are You From, Really"),
   // A24–A26: roles and compounds
-  phrasalVerb: same("how to set up a blog", "How to Set Up a Blog"),
+  phrasalVerb: same("set up a blog today", "Set Up a Blog Today"),
   upPreposition: same("a cabin up the river", "A Cabin up the River"),
   logIn: same("log in to your account", "Log In to Your Account"),
   sincePreposition: {
@@ -251,9 +258,9 @@ export const CONVERTER_LIMITS = {
   },
   /** "Hunker" is not on the converter's verb list, so "down" stays a preposition. */
   unknownPhrasalVerb: {
-    input: "how to hunker down at home",
+    input: "hunker down at home",
     styles: ["chicago", "mla"],
-    converter: "How to Hunker down at Home",
-    correct: "How to Hunker Down at Home",
+    converter: "Hunker down at Home",
+    correct: "Hunker Down at Home",
   },
 } satisfies Record<string, ConverterLimit>

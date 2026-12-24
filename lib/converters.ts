@@ -191,6 +191,48 @@ const PHRASAL_VERB_PAIRS = new Set([
     "wake up",
 ]);
 
+/**
+ * AP only. The AP Stylebook capitalizes both parts of a phrasal verb in a
+ * composition title ("What To Look For in a Mate"). A closed list: "for" and
+ * "up" after most other verbs are ordinary prepositions.
+ */
+const AP_PHRASAL_VERB_PAIRS = new Set([
+    "dress up",
+    "end up",
+    "follow up",
+    "give up",
+    "grow up",
+    "look for",
+    "show up",
+    "slow down",
+    "speed up",
+    "warm up",
+]);
+
+/**
+ * AP only. Base verbs that are not also everyday nouns, adjectives or names, so
+ * "to" in front of them marks an infinitive ("Nothing To Lose") and is not a
+ * preposition ("Mission to Moscow").
+ */
+const INFINITIVE_VERBS = new Set(
+    (
+        "accept achieve add admit adopt allow apply arrive ask attend avoid be become begin believe bring build buy " +
+        "capitalize carry celebrate choose clean collect come communicate compare complete connect consider continue convert " +
+        "cook create decide define deliver describe develop discover do earn eat enjoy expect explain explore find forget " +
+        "format gain get give go grow handle have hear identify improve include increase install introduce invest join keep " +
+        "know learn leave let listen live lose maintain make manage measure meet organize pay perform prepare prevent " +
+        "protect prove provide publish read receive recognize reduce remember remove replace save scale say see sell send " +
+        "serve share sing solve speak spend stay stop succeed survive take teach tell think train understand use wait want " +
+        "watch wear win write"
+    ).split(" "),
+);
+
+/** Words after which "to" opens an infinitive whatever verb follows: "How To Dance". */
+const INFINITIVE_CUES = new Set(["how", "what", "when", "where", "whether", "want", "wants", "wanted", "need", "needs", "needed"]);
+
+/** Words that can follow "to" only when it is a preposition: "When to the Sea". */
+const NOT_A_VERB = new Set(["me", "you", "him", "her", "us", "them", "my", "your", "his", "our", "their", "its", "this", "that", "these", "those"]);
+
 const ADVERBIAL_PARTICLES = new Set([
     "up",
     "down",
@@ -591,6 +633,17 @@ function toPascalCase(text: string): string {
     return joinCamelWords(tokenizeIdentifierWords(text), capitalize);
 }
 
+/**
+ * Whether the "to" at this position marks an infinitive. When the next word can
+ * be a noun as well ("to work", "to love") and nothing before "to" settles it,
+ * the answer is no, so an unclear case keeps the lowercase form.
+ */
+function isInfinitiveTo(lowerWords: string[], i: number): boolean {
+    const next = lowerWords[i + 1];
+    if (ARTICLES.has(next) || PREPOSITIONS.has(next) || NOT_A_VERB.has(next)) return false;
+    return INFINITIVE_VERBS.has(next) || INFINITIVE_CUES.has(lowerWords[i - 1]);
+}
+
 function buildTitleTransforms(text: string, style: TitleCaseStyle): TitleWordTransform[] {
     const tokens = tokenizeWords(text);
     if (!tokens.length) return [];
@@ -673,12 +726,20 @@ function buildTitleTransforms(text: string, style: TitleCaseStyle): TitleWordTra
             return { word: token.word, converted: lower, reason: "Multiword preposition (MLA style)", type: "lowercased", start: token.start, end: token.end };
         }
 
+        if (style === "ap" && lower === "to" && nextToken && /^\s+$/.test(betweenCurrentAndNext) && isInfinitiveTo(lowerWords, i)) {
+            return { word: token.word, converted: "To", reason: 'AP style: "to" in an infinitive is capitalized', type: "capitalized", start: token.start, end: token.end };
+        }
+
         if (lower === "to" && nextToken) {
-            return { word: token.word, converted: "to", reason: "Infinitive marker stays lowercase", type: "lowercased", start: token.start, end: token.end };
+            return { word: token.word, converted: "to", reason: style === "ap" ? "Preposition (AP style)" : "Infinitive marker stays lowercase", type: "lowercased", start: token.start, end: token.end };
         }
 
         if (!inHyphenCompound && prevToken && ADVERBIAL_PARTICLES.has(lower) && looksVerbLike(prevToken.word)) {
             return { word: token.word, converted: capitalize(lower), reason: "Adverbial particle after verb", type: "capitalized", start: token.start, end: token.end };
+        }
+
+        if (prevToken && !inHyphenCompound && style === "ap" && stemCandidates(lowerWords[i - 1]).some((verb) => AP_PHRASAL_VERB_PAIRS.has(`${verb} ${lower}`))) {
+            return { word: token.word, converted: capitalize(lower), reason: "AP style: both parts of a phrasal verb are capitalized", type: "capitalized", start: token.start, end: token.end };
         }
 
         if (prevToken && PHRASAL_VERB_PAIRS.has(`${lowerWords[i - 1]} ${lower}`)) {

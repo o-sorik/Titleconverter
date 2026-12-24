@@ -70,12 +70,12 @@ const V2_CONTENT_BY_TERM: Record<
   to: {
     partOfSpeech: "Preposition / infinitive marker",
     posLogic:
-      "\"To\" can behave as a preposition or as part of an infinitive. In practical headline-style title case it is usually lowercase in the middle.",
+      "\"To\" can behave as a preposition or as part of an infinitive. As a preposition it is lowercase inside a title. Before a verb AP capitalizes it, while APA, Chicago and MLA do not.",
     whyPeopleGetThisWrong:
       "Guides differ on edge cases, so teams mix rules unless they lock one baseline and apply it consistently.",
     specialCases: [
       "Capitalize \"to\" at title boundaries (first/last word).",
-      "When a house style requires different infinitive handling, follow that style guide consistently.",
+      "AP capitalizes \"to\" before a verb: \"What I Want To Be When I Grow Up.\"",
       "Keep internal consistency across sibling pages to avoid conflicting examples.",
     ],
     originOrMeaning:
@@ -304,7 +304,7 @@ export const HIGH_INTENT_GUIDANCE_ENTRIES: HighIntentGuidanceEntry[] = [
       {
         input: "how to scale editorial workflows",
         output: "How to Scale Editorial Workflows",
-        note: "\"to\" remains lowercase in this common infinitive construction.",
+        note: "Lowercase in APA, Chicago and MLA. AP writes \"How To Scale.\"",
       },
       {
         input: "to build or not to build",
@@ -320,7 +320,7 @@ export const HIGH_INTENT_GUIDANCE_ENTRIES: HighIntentGuidanceEntry[] = [
     ...V2_CONTENT_BY_TERM.to,
     styleNotes: {
       standard: "Keep short \"to\" lowercase in middle positions.",
-      ap: "AP usually lowercases short \"to\" in middle positions.",
+      ap: "AP capitalizes \"to\" before a verb and lowercases the preposition.",
       apa: "APA commonly lowercases short \"to\" in the middle.",
       mla: "MLA uses similar headline-style handling for short prepositions.",
       chicago: "Chicago keeps short prepositions lowercase unless position dictates otherwise.",

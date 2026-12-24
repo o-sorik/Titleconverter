@@ -31,13 +31,13 @@ export const SAME_HEADLINES: HeadlinePair[] = [
     shows: "2 – *of* is lowercase in both",
   },
   {
-    title: "Something to Believe In",
-    sentence: "Something to believe in",
+    title: "The World We Live In",
+    sentence: "The world we live in",
     shows: "1 – the last word is always capitalized",
   },
   {
-    title: "How to Use the NASA API With Your iPhone",
-    sentence: "How to use the NASA API with your iPhone",
+    title: "Using the NASA API With Your iPhone",
+    sentence: "Using the NASA API with your iPhone",
     shows: "2 – *With* in AP and APA, *with* in Chicago and MLA · 4 – acronyms and brands match",
   },
   {
@@ -49,10 +49,10 @@ export const SAME_HEADLINES: HeadlinePair[] = [
 
 /** The quality-node diagram: one headline, three rows, marks mirror the A2 list. */
 export const DIAGRAM_HEADLINE = {
-  input: "why NASA is sending a robot to Mars: what scientists hope to find",
-  title: "Why NASA Is Sending a Robot to Mars: What Scientists Hope to Find",
-  sentence: "Why NASA is sending a robot to Mars: What scientists hope to find",
-  converter: "Why NASA is sending a robot to mars: What scientists hope to find",
+  input: "why NASA is sending a robot to Mars: what scientists already know",
+  title: "Why NASA Is Sending a Robot to Mars: What Scientists Already Know",
+  sentence: "Why NASA is sending a robot to Mars: What scientists already know",
+  converter: "Why NASA is sending a robot to mars: What scientists already know",
 }
 
 /** Word indexes in `DIAGRAM_HEADLINE.*.split(" ")`. */
