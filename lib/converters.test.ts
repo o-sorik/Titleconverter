@@ -496,3 +496,36 @@ describe('AP capitalizes "to" in infinitives and both parts of a phrasal verb', 
         expect(convert('how to write a headline', 'title', { titleStyle })).toBe('How to Write a Headline')
     })
 })
+
+describe('APA starts a title again after a break and has no last-word rule', () => {
+    const apa = (text: string) => convert(text, 'title', { titleStyle: 'apa' })
+
+    test.each([
+        'Does It Work? A Review of the Evidence',
+        'Sleep and Cognition—An Updated Model',
+        'Stop! The Case Against Multitasking',
+        'The World We Live in',
+        'What Are You Waiting for',
+        'The Team I Work With',
+        'Freedom to Choose: The Rules We Live by',
+        'Growing Up in Public',
+        'Why We Give Up',
+        'How to Log In',
+        "What's Up",
+        'Not Yet',
+        'Dr. and Mrs. Hale',
+    ])('%s', (title) => {
+        expect(apa(title)).toBe(title)
+        expect(apa(title.toLowerCase())).toBe(title)
+    })
+
+    test.each(['standard', 'ap', 'chicago', 'mla'] as const)('%s keeps its last-word rule', (titleStyle) => {
+        expect(convert('the world we live in', 'title', { titleStyle })).toBe('The World We Live In')
+        expect(convert('sleep and cognition—an updated model', 'title', { titleStyle })).toBe('Sleep and Cognition—an Updated Model')
+    })
+})
+
+test.each(['standard', 'ap', 'apa', 'chicago', 'mla'] as const)('%s capitalizes the adverb of a phrasal verb', (titleStyle) => {
+    expect(convert('never give up on email', 'title', { titleStyle })).toBe('Never Give Up on Email')
+    expect(convert('growing up online', 'title', { titleStyle })).toBe('Growing Up Online')
+})

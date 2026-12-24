@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest"
 
 import type { StyleGuideName } from "./article-content"
 import {
+  APA_DASH,
   COLON_LIMITS,
   COLON_REASONS,
   COLON_ROWS,
@@ -81,10 +82,7 @@ describe("converter limits", () => {
     expect(limit.converter).not.toBe(limit.correct)
   })
 
-  test("APA title case still lowercases the word after an em dash", () => {
-    const limit = COLON_LIMITS.apaDash
-    expect(convert(limit.input, "title", { titleStyle: "apa" })).toBe(limit.converter)
-    expect(limit.converter.toLowerCase()).toBe(limit.correct.toLowerCase())
-    expect(limit.converter).not.toBe(limit.correct)
+  test("APA title case capitalizes the word after an em dash", () => {
+    expect(convert(APA_DASH.input, "title", { titleStyle: "apa" })).toBe(APA_DASH.output)
   })
 })

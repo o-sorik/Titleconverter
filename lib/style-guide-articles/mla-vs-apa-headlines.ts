@@ -16,7 +16,7 @@ export const MLA_VS_APA_HEADLINES_ARTICLE: WritingTipsArticle = {
     {
       question: "What is the main difference between MLA and APA title case?",
       answer:
-        "Preposition length. APA capitalizes any word of four letters or more, so it writes \"With\", \"From\" and \"Between\". MLA lowercases prepositions regardless of length, so the same words stay \"with\", \"from\" and \"between\" in middle positions. The one other split is the two-letter conjunction \"if\": APA lowercases it with the other short conjunctions, while MLA capitalizes it. Everything else about the two is close to identical.",
+        "Preposition length. APA capitalizes any word of four letters or more, so it writes \"With\", \"From\" and \"Between\". MLA lowercases prepositions regardless of length, so the same words stay \"with\", \"from\" and \"between\" in middle positions. Two smaller splits: APA lowercases the short conjunction \"if\" and a short preposition at the end of a title, while MLA capitalizes both. Everything else about the two is close to identical.",
     },
     {
       question: "Which should I use, MLA or APA?",
@@ -45,7 +45,7 @@ export const MLA_VS_APA_HEADLINES_ARTICLE: WritingTipsArticle = {
       blocks: [
         {
           type: "paragraph",
-          text: "There is really one difference, and it is about prepositions. **APA capitalizes any word of four letters or more. MLA lowercases prepositions at any length.** Everything else – first and last word, major words, hyphenated compounds, the word after a colon – the two guides handle the same way.",
+          text: "The main difference is about prepositions. **APA capitalizes any word of four letters or more. MLA lowercases prepositions at any length.** The first word, major words, hyphenated compounds and the word after a colon follow the same rule in both. The last word does not: MLA always capitalizes it, while APA keeps a short preposition lowercase even there.",
         },
         {
           type: "paragraph",
@@ -116,11 +116,11 @@ export const MLA_VS_APA_HEADLINES_ARTICLE: WritingTipsArticle = {
         {
           type: "list",
           items: [
-            "First and last word are always capitalized, whatever they are.",
+            "The first word is always capitalized, whatever it is.",
             "Nouns, pronouns, verbs, adjectives and adverbs are capitalized at any length – including two-letter verbs like *Is* and *Be*.",
             "Subordinating conjunctions of four letters or more (*Because*, *Although*, *When*, *That*) are major words and get capitalized. The two-letter *if* is the exception: MLA capitalizes it, APA keeps it lowercase.",
             "Coordinating conjunctions (*and*, *but*, *or*, *nor*, *for*, *so*, *yet*) are lowercase in middle positions.",
-            "Articles *a*, *an*, *the* are lowercase unless they open or close the title.",
+            "Articles *a*, *an*, *the* are lowercase unless they open the title.",
             "The first word after a colon is capitalized.",
             "Both elements of a hyphenated compound are capitalized.",
           ],

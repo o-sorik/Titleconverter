@@ -13,7 +13,7 @@ import {
   TO_TITLE,
 } from "@/lib/sentence-vs-title-case-content"
 import { CONVERTER_LIMITS, EXAMPLES, MAJOR_WORD_ROWS, REASON_SAMPLES, WORD_ROWS, majorTitle } from "@/lib/lowercase-words-content"
-import { COLON_LIMITS, COLON_REASONS, COLON_ROWS, CONVERTER_EXAMPLES, SENTENCE_CASE_SUBTITLE, SUBTITLES } from "@/lib/colon-content"
+import { APA_DASH, COLON_LIMITS, COLON_REASONS, COLON_ROWS, CONVERTER_EXAMPLES, SENTENCE_CASE_SUBTITLE, SUBTITLES } from "@/lib/colon-content"
 
 export interface WritingTipsArticle {
   slug: string
@@ -60,7 +60,7 @@ export const WRITING_TIPS_ARTICLES: WritingTipsArticle[] = [
       },
       {
         question: `Is "for" capitalized in a title?`,
-        answer: `No, unless it is the first or last word. "For" is both a coordinating conjunction and a three-letter preposition, and every guide lowercases it: Recipes for Beginners.`,
+        answer: `No, unless it is the first word, or the last word outside APA style. "For" is both a coordinating conjunction and a three-letter preposition, and every guide lowercases it: Recipes for Beginners.`,
       },
       {
         question: `Is "about" capitalized in a title?`,
@@ -81,7 +81,7 @@ export const WRITING_TIPS_ARTICLES: WritingTipsArticle[] = [
         blocks: [
           {
             type: "paragraph",
-            text: "Articles, coordinating conjunctions and short prepositions stay lowercase in a title, unless they are the first or last word. So does the *to* of an infinitive, except in AP style. What counts as short depends on the style guide: AP and APA lowercase prepositions of up to three letters, Chicago up to four, and MLA lowercases prepositions of any length.",
+            text: "Articles, coordinating conjunctions and short prepositions stay lowercase in a title, unless they are the first or last word (APA has no last-word rule). So does the *to* of an infinitive, except in AP style. What counts as short depends on the style guide: AP and APA lowercase prepositions of up to three letters, Chicago up to four, and MLA lowercases prepositions of any length.",
           },
           {
             type: "paragraph",
@@ -244,7 +244,7 @@ export const WRITING_TIPS_ARTICLES: WritingTipsArticle[] = [
           { type: "heading", level: 4, text: "The first and the last word" },
           {
             type: "paragraph",
-            text: `*${EXAMPLES.firstWord.ap}* opens with a preposition and *${EXAMPLES.lastWord.ap}* ends with one. Both are capitalized in every guide.`,
+            text: `*${EXAMPLES.firstWord.ap}* opens with a preposition, and every guide capitalizes it. *${EXAMPLES.lastWord.ap}* ends with one, and AP, Chicago and MLA capitalize that too. APA does not: its [title case rule](https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case) makes no exception for the last word, so it writes *${EXAMPLES.lastWord.apa}*.`,
           },
           { type: "heading", level: 4, text: "The first word after a colon" },
           {
@@ -511,18 +511,17 @@ export const WRITING_TIPS_ARTICLES: WritingTipsArticle[] = [
         blocks: [
           {
             type: "paragraph",
-            text: `In title case the converter capitalizes the first word after a colon in every style and labels it *${COLON_REASONS.title}*: *${CONVERTER_EXAMPLES.title.input}* becomes *${CONVERTER_EXAMPLES.title.output}*.`,
+            text: `In title case the converter capitalizes the first word after a colon in every style and labels it *${COLON_REASONS.title}*: *${CONVERTER_EXAMPLES.title.input}* becomes *${CONVERTER_EXAMPLES.title.output}*. With APA selected it does the same after an em dash: *${APA_DASH.output}*.`,
           },
           {
             type: "paragraph",
             text: `In sentence case it tells a title from a sentence by the closing period. A line without one is a title, so the subtitle keeps its capital: *${CONVERTER_EXAMPLES.sentenceCaseTitle.input}* becomes *${CONVERTER_EXAMPLES.sentenceCaseTitle.output}*, labeled *${COLON_REASONS.sentenceCase}*. In a line that ends with a period, a capital you typed after the colon stays if the text is already in sentence case.`,
           },
-          { type: "paragraph", text: "It reads punctuation, not grammar, so check two things by hand:" },
+          { type: "paragraph", text: "It reads punctuation, not grammar, so check one thing by hand:" },
           {
             type: "list",
             items: [
               `**A complete sentence after a colon.** The converter cannot tell a sentence from a phrase. Converted from title case, *${COLON_LIMITS.sentenceAfterColon.input}* comes out as *${COLON_LIMITS.sentenceAfterColon.converter}* – right for MLA, but AP, APA and Chicago want *…silence: The generator…*.`,
-              `**A dash in an APA heading.** After an em dash the converter keeps a small word lowercase, as Chicago does: *${COLON_LIMITS.apaDash.converter}*. APA wants *${COLON_LIMITS.apaDash.correct}*.`,
             ],
           },
         ],
@@ -584,7 +583,7 @@ export const WRITING_TIPS_ARTICLES: WritingTipsArticle[] = [
       },
       {
         question: "What is title case?",
-        answer: "Title case capitalizes the first and last words and every major word of a headline, and keeps articles, short prepositions and coordinating conjunctions lowercase. Which small words stay lowercase depends on the style guide.",
+        answer: "Title case capitalizes the first word and every major word of a headline, and keeps articles, short prepositions and coordinating conjunctions lowercase. Which small words stay lowercase depends on the style guide.",
       },
       {
         question: "Is sentence case the same as lowercase?",
@@ -769,7 +768,7 @@ export const WRITING_TIPS_ARTICLES: WritingTipsArticle[] = [
           { type: "heading", level: 3, text: "Sentence case to title case follows one style guide's small-word list" },
           {
             type: "paragraph",
-            text: `This direction is mechanical once a guide is chosen: capitalize the first and last words and every major word, and keep the guide's small words lowercase. The guide still matters. *${TO_TITLE.input}* becomes *${TO_TITLE.ap}* in AP and APA, and *${TO_TITLE.chicago}* in Chicago and MLA, because only AP and APA capitalize four-letter prepositions.`,
+            text: `This direction is mechanical once a guide is chosen: capitalize the first word, every major word and, outside APA, the last word, and keep the guide's small words lowercase. The guide still matters. *${TO_TITLE.input}* becomes *${TO_TITLE.ap}* in AP and APA, and *${TO_TITLE.chicago}* in Chicago and MLA, because only AP and APA capitalize four-letter prepositions.`,
           },
           { type: "heading", level: 3, grouping: true, text: "Which decisions does a converter leave to you?" },
           {

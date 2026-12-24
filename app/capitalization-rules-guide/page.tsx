@@ -179,8 +179,8 @@ export default async function CapitalizationRulesGuidePage({ searchParams }: Rul
                     <p className="text-sm font-medium text-muted-foreground uppercase tracking-wide">Reference guide</p>
                     <h1 className="text-4xl font-extrabold tracking-tight">Title Capitalization Rules by Style Guide</h1>
                     <p className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                        Every major style guide capitalizes the first word, the last word and every noun, pronoun, verb, adjective
-                        and adverb in a title. The guides split on short words: AP and APA capitalize any word of four letters or
+                        Every major style guide capitalizes the first word and every noun, pronoun, verb, adjective and adverb
+                        in a title. The guides split on short words: AP and APA capitalize any word of four letters or
                         more, Chicago capitalizes prepositions of five letters or more, and MLA lowercases prepositions at any length.
                     </p>
                     <p className="text-muted-foreground leading-relaxed">
@@ -326,7 +326,7 @@ export default async function CapitalizationRulesGuidePage({ searchParams }: Rul
                     <StyleOutputs id="infinitive" focus={focus} />
 
                     <H3 grouping>What happens at the edges of a title?</H3>
-                    <P>Position outranks part of speech in all four guides: no word at an edge of a title stays lowercase.</P>
+                    <P>The first word is capitalized in every guide. The last word is too, except for a short preposition in APA.</P>
 
                     <H4>The first word is capitalized in every style</H4>
                     <P>Even an article or &ldquo;to&rdquo; takes a capital when it opens the title.</P>
@@ -340,9 +340,13 @@ export default async function CapitalizationRulesGuidePage({ searchParams }: Rul
                     </P>
                     <Example id="subtitle" />
 
-                    <H4>The last word keeps its capital regardless of part of speech</H4>
-                    <P>A title that ends on a preposition still ends on a capital.</P>
-                    <Example id="lastWord" />
+                    <H4>The last word is always capitalized, except in APA</H4>
+                    <P>
+                        AP, Chicago and MLA capitalize the last word whatever it is. APA lists its exceptions for
+                        short words, and the last word is not one of them, so a preposition of three letters or fewer stays
+                        lowercase.
+                    </P>
+                    <StyleOutputs id="lastWord" focus={focus} />
 
                     <H3 grouping>How are compounds and brand names treated?</H3>
                     <P>A hyphenated compound and a brand name are the two cases where a word cannot be decided as a single unit.</P>
@@ -481,9 +485,9 @@ export default async function CapitalizationRulesGuidePage({ searchParams }: Rul
                         <li>A known acronym is checked first, so NASA stays NASA.</li>
                         <li>Irregular casing is checked next, so iPhone survives.</li>
                         <li>The first word is capitalized.</li>
-                        <li>The last word is capitalized.</li>
+                        <li>The last word is capitalized, unless it is a short preposition in APA.</li>
                         <li>The first word after a colon is capitalized.</li>
-                        <li>&ldquo;To&rdquo; followed by another word is lowercased.</li>
+                        <li>&ldquo;To&rdquo; followed by another word is lowercased, unless a verb follows in AP.</li>
                         <li>A particle that completes a phrasal verb is capitalized.</li>
                         <li>A hyphenated compound is split and each part decided on its own.</li>
                         <li>Every remaining word goes through the chosen style guide&apos;s rule.</li>

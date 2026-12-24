@@ -33,7 +33,7 @@ export const SAME_HEADLINES: HeadlinePair[] = [
   {
     title: "The World We Live In",
     sentence: "The world we live in",
-    shows: "1 – the last word is always capitalized",
+    shows: "1 – AP, Chicago and MLA always capitalize the last word; APA writes *in*",
   },
   {
     title: "Using the NASA API With Your iPhone",

@@ -106,7 +106,6 @@ export const STYLE_SOURCES: Record<PublishedStyle, { name: string; url: string; 
 /** Rules every one of the four guides shares. Each sentence keeps the word or position as its subject. */
 export const UNIVERSAL_RULES: string[] = [
   "The first word of a title is capitalized.",
-  "The last word of a title is capitalized.",
   "The first word after a colon in a title is capitalized.",
   "Nouns, pronouns, verbs, adjectives and adverbs are capitalized at any length.",
   "Short verbs such as \"is\", \"are\" and \"be\" are capitalized, because part of speech outranks length.",
@@ -153,7 +152,7 @@ export const DISAGREEMENT_ROWS: DisagreementRow[] = [
   { wordType: "\"To\" before a verb", word: "to", probe: "how to write a headline", verdicts: { ap: "Capitalize", apa: "Lowercase", mla: "Lowercase", chicago: "Lowercase" } },
   { wordType: "Second part of a hyphenated compound", word: "report", probe: "self-report measures in clinical research", verdicts: ALL_CAPITALIZE },
   { wordType: "Word after a colon", word: "a", probe: "title case rules: a practical guide", verdicts: ALL_CAPITALIZE },
-  { wordType: "Last word", word: "in", probe: "the world we live in", verdicts: ALL_CAPITALIZE },
+  { wordType: "Short preposition as the last word", word: "in", probe: "the world we live in", verdicts: { ap: "Capitalize", apa: "Lowercase", mla: "Capitalize", chicago: "Capitalize" } },
 ]
 
 export type ExampleId =
@@ -284,11 +283,11 @@ export const RULES_GUIDE_EXAMPLES: Record<ExampleId, GuidanceExample> = {
     outputs: {
       standard: "The World We Live In",
       ap: "The World We Live In",
-      apa: "The World We Live In",
+      apa: "The World We Live in",
       mla: "The World We Live In",
       chicago: "The World We Live In",
     },
-    whyItMatters: "The last word is capitalized whatever it is.",
+    whyItMatters: "APA is the only guide of the four without a last-word rule.",
   },
   hyphenated: {
     caseLabel: "Hyphenated compound of two major words",
