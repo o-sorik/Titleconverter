@@ -64,12 +64,12 @@ export const blogCategories: Category[] = [
 export const blogArticles: Article[] = [
   {
     slug: "apa-7-title-case-guide",
-    title: "The Definitive Guide to APA 7th Edition Title Case",
+    title: "APA Title Case: Rules and Examples (7th Edition)",
     excerpt:
-      "Learn how APA 7 handles major words, hyphenated terms, and edge cases in headings and references.",
+      "APA 7 capitalizes every word of four letters or more, plus shorter nouns and verbs. See the rules, examples, and where APA wants sentence case.",
     categoryId: "apa-style",
     author: "Sarah Klein",
-    updatedAt: "2026-08-24",
+    updatedAt: "2026-12-24",
     readTime: "5 min read",
     image: "/images/blog/generated/apa-notebook-cover.webp",
     featured: true,
