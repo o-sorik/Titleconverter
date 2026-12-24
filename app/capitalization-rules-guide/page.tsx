@@ -378,7 +378,7 @@ export default async function CapitalizationRulesGuidePage({ searchParams }: Rul
                     <P>
                         AP is the only guide of the four that treats headlines differently from the titles of books, films and
                         songs. The full rule set is in{" "}
-                        <InlineLink href="/blog/ap-title-capitalization-basics">AP Style Headlines: Capitalization Rules</InlineLink>
+                        <InlineLink href="/blog/ap-title-capitalization-basics">AP Title Case: Capitalization Rules for Headlines</InlineLink>
                     </P>
 
                     <H4>AP composition titles cap words of four letters and up</H4>

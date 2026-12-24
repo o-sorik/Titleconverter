@@ -703,7 +703,7 @@ export const WRITING_TIPS_ARTICLES: WritingTipsArticle[] = [
           { type: "heading", level: 4, text: "AP uses title case for composition titles and sentence case for headlines" },
           {
             type: "paragraph",
-            text: "AP news headlines capitalize only the first word and proper nouns, plus the first word after a colon ([@APStylebook](https://x.com/APStylebook/status/1021397036808265729)). Titles of books, films and songs take title case: the AP Stylebook capitalizes their principal words, including prepositions and conjunctions of four or more letters. [AP Style: When to Capitalize Titles and Jobs](/blog/ap-title-capitalization-basics) covers the composition-title rules.",
+            text: "AP news headlines capitalize only the first word and proper nouns, plus the first word after a colon ([@APStylebook](https://x.com/APStylebook/status/1021397036808265729)). Titles of books, films and songs take title case: the AP Stylebook capitalizes their principal words, including prepositions and conjunctions of four or more letters. [AP Title Case: Capitalization Rules for Headlines](/blog/ap-title-capitalization-basics) covers the composition-title rules.",
           },
           { type: "heading", level: 4, text: "Chicago and MLA use title case for titles of works" },
           {
