@@ -1,42 +1,40 @@
+import { APA_SOURCES, APA_TITLE_EXAMPLES, GUIDE_COMPARISON } from "@/lib/apa-title-case-content"
 import type { WritingTipsArticle } from "@/lib/writing-tips-article-data"
 
 export const APA_7_TITLE_CASE_GUIDE_ARTICLE: WritingTipsArticle = {
   slug: "apa-7-title-case-guide",
   converterLink: {
     anchor: "APA title case converter",
-    before: "Select APA in the ",
-    after: " and it applies these rules, marking every word it changed.",
+    before: "To check a title of your own, paste it into the ",
+    after: " with APA selected. It shows the rule behind every word.",
   },
   tags: ["APA Style", "Academic Writing", "Capitalization"],
   ctaWord: "apa title case",
-  ctaText:
-    "Paste a heading into the free Title Case Converter, pick APA, and every word is capitalized to the 4-letter rule with the reason shown next to each change.",
+  ctaText: "Paste a title or a heading and pick APA – the free converter applies the four-letter rule and explains every word it changed.",
   relatedSlugs: ["apa-citing-titles", "apa-heading-levels", "mla-vs-apa-headlines", "ap-title-capitalization-basics"],
+  faqHeading: "Questions about APA title case",
   faqItems: [
-    {
-      question: "What is the 4-letter rule in APA title case?",
-      answer:
-        "Capitalize every word of four letters or more, whatever its part of speech. That is why APA writes \"With\", \"From\", \"Into\" and \"Between\" but keeps \"of\", \"in\", \"to\" and \"the\" lowercase. Words of three letters or fewer stay lowercase unless they are the first word, the first word after a colon, or a major word such as a noun or verb.",
-    },
     {
       question: "Does APA use title case or sentence case?",
       answer:
-        "Both, in different places. Title case is used for the paper title, all five heading levels, table and figure titles, and for titles of works named inside your running text. Sentence case is used for article and chapter titles in the reference list. Mixing the two up is the single most common APA capitalization error.",
+        "Both. Title case is for the title of your paper, all five heading levels, table and figure titles, and works named in your text. Sentence case is for the titles of articles, books and reports in the reference list.",
     },
     {
-      question: "Do you capitalize both parts of a hyphenated word in APA?",
-      answer:
-        "Yes. APA capitalizes both elements of a hyphenated compound in title case, so it is \"Self-Report Measures\" and \"Long-Term Outcomes\", not \"Self-report Measures\". This differs from AP, which lowercases the second element in some compounds.",
+      question: "Is \"with\" capitalized in an APA title?",
+      answer: "Yes. APA capitalizes every word of four letters or more, prepositions included, so \"With\", \"From\" and \"Between\" take capitals.",
     },
     {
-      question: "Is the first word after a colon capitalized in APA?",
-      answer:
-        "Yes, always – regardless of how short it is or what part of speech it is. \"Working Memory: A Review of the Evidence\" capitalizes \"A\" because it opens the subtitle. The same applies after an em dash.",
+      question: "Is \"is\" capitalized in an APA title?",
+      answer: "Yes. \"Is\" is a verb, and verbs are major words at any length. The same goes for \"Be\", \"Are\" and \"Do\".",
     },
     {
-      question: "Are two-letter verbs capitalized in APA title case?",
+      question: "Is \"to\" capitalized in an APA title?",
+      answer: "Only as the first word, or right after a colon, an em dash or end punctuation. APA writes \"How to Write a Headline\", while AP writes \"How To Write a Headline\".",
+    },
+    {
+      question: "Is the last word capitalized in an APA title?",
       answer:
-        "Yes. The 4-letter rule is a floor for minor words, not a ceiling for major ones. Verbs, nouns, adjectives, adverbs and pronouns are capitalized at any length, so \"Is\", \"Be\", \"Do\" and \"It\" are all capitalized in an APA heading.",
+        "Usually, because it is usually a noun or another major word. APA has no rule for the last word itself, so a preposition of three letters or fewer stays lowercase there. AP, Chicago and MLA capitalize it.",
     },
   ],
   sections: [
@@ -45,37 +43,27 @@ export const APA_7_TITLE_CASE_GUIDE_ARTICLE: WritingTipsArticle = {
       blocks: [
         {
           type: "paragraph",
-          text: "APA 7 title case has one governing rule: **capitalize every word of four letters or more**, plus every major word regardless of length, plus the first and last word. Everything shorter than four letters that is not a major word stays lowercase. That single threshold is what separates APA from Chicago and MLA, and it is the rule most people get wrong.",
+          text: "APA title case capitalizes every word of four letters or more, and every noun, verb, pronoun, adjective and adverb at any length. Articles, short conjunctions and short prepositions stay lowercase, unless they open the title or a new part of it.",
         },
         {
           type: "paragraph",
-          variant: "note",
-          text: "APA also uses sentence case – but only in the reference list. See [Citing Titles in APA](/blog/apa-citing-titles) for where the split falls.",
+          text: "APA 7 uses title case for the title of a paper and its headings. In the reference list, the titles of articles and books take sentence case instead. A table below shows which is which.",
         },
       ],
     },
     {
       id: "the-rule",
-      heading: "The 4-Letter Rule, Precisely",
-      tocLabel: "The 4-letter rule",
+      heading: "Which words are capitalized in APA title case?",
+      tocLabel: "APA title case rules",
       blocks: [
         {
           type: "paragraph",
-          text: "APA capitalizes a word in title case if any of the following is true. The conditions are independent – a word only needs to satisfy one.",
+          text: `The rules below come from [APA's title case page](${APA_SOURCES.titleCase}) and section 6.17 of the *Publication Manual*, 7th edition.`,
         },
-        {
-          type: "list",
-          items: [
-            "It is four letters or longer, whatever its part of speech.",
-            "It is a major word: a noun, verb (including short ones like *is* and *be*), adjective, adverb, or pronoun.",
-            "It is the first word of the title, or the first word of the subtitle.",
-            "It is the first word after a colon, an em dash, or end punctuation.",
-            "It is the second part of a hyphenated compound.",
-          ],
-        },
+        { type: "heading", level: 3, text: "Words of four letters or more" },
         {
           type: "paragraph",
-          text: "Only one category is left lowercase: minor words of three letters or fewer. That means short conjunctions (*and*, *but*, *or*, *nor*, *so*, *yet*, *as*), short prepositions (*at*, *by*, *in*, *of*, *on*, *to*, *up*, *via*), and the articles *a*, *an*, and *the*.",
+          text: "Length alone is enough: *With*, *From*, *Between* and *Because* are capitalized although they are prepositions and a conjunction.",
         },
         {
           type: "styleGuideMatrix",
@@ -90,118 +78,109 @@ export const APA_7_TITLE_CASE_GUIDE_ARTICLE: WritingTipsArticle = {
             { label: "between (7 letters)", guides: { ap: true, apa: true, chicago: true, mla: false } },
           ],
         },
+        { type: "heading", level: 3, text: "Short nouns, verbs, pronouns, adjectives and adverbs" },
         {
           type: "paragraph",
-          variant: "note",
-          text: "Read the APA column as the rule; the other three columns show how the same word behaves elsewhere. AP shares APA's 4-letter threshold. Chicago's 18th edition raised its own threshold to five letters. MLA lowercases prepositions at any length.",
+          text: "These are major words however short they are, so *Is*, *Be*, *It*, *We* and *Not* take capitals. Lowercasing *is* in a heading is a common mistake.",
+        },
+        { type: "heading", level: 3, text: "Short words that stay lowercase" },
+        { type: "paragraph", text: "Only words of three letters or fewer from these three groups are lowercase:" },
+        {
+          type: "list",
+          items: [
+            "**Articles** – *a*, *an*, *the*",
+            "**Short conjunctions** – *and*, *as*, *but*, *for*, *if*, *nor*, *or*, *so*, *yet*",
+            "**Short prepositions** – *as*, *at*, *by*, *for*, *in*, *of*, *off*, *on*, *per*, *to*, *up*, *via*",
+          ],
+        },
+        { type: "heading", level: 3, text: "Both parts of a hyphenated word" },
+        {
+          type: "paragraph",
+          text: "APA capitalizes the second part of a hyphenated major word: *Self-Report*, not *Self-report*. A minor word inside the compound stays lowercase, as in *Step-by-Step*.",
+        },
+        { type: "heading", level: 3, text: "The first word after a colon, an em dash or a question mark" },
+        {
+          type: "paragraph",
+          text: "A break starts the title again, so even an article is capitalized after it: *Does It Work? A Review of the Evidence*. APA names the colon, the em dash and end punctuation. [Do You Capitalize After a Colon?](/blog/do-you-capitalize-after-a-colon) covers running text, where the rule is different.",
+        },
+        { type: "heading", level: 3, text: "The last word has no rule of its own" },
+        {
+          type: "paragraph",
+          text: "AP, Chicago and MLA capitalize the last word whatever it is. APA makes exceptions for the first word and for the word after a break, and does not mention the last one. By that rule a short preposition stays lowercase even there: *The World We Live in*. If the word belongs to the verb, it is an adverb and takes a capital: *How to Log In*.",
+        },
+      ],
+    },
+    {
+      id: "examples",
+      heading: "APA title case examples",
+      tocLabel: "Examples",
+      blocks: [
+        {
+          type: "paragraph",
+          text: `Each title is the converter's output with APA selected. The first three are printed by APA itself, on its [title case page](${APA_SOURCES.titleCase}) and in its [sample papers](${APA_SOURCES.samplePapers}).`,
+        },
+        {
+          type: "table",
+          headers: ["APA title case", "What decides it"],
+          rows: APA_TITLE_EXAMPLES.map(({ title, why }) => [title, why]),
+        },
+        {
+          type: "paragraph",
+          text: "Check two things by hand. Type acronyms in capitals (*BDNF*), because a converter cannot recognize every one in lowercase. And keep the second part of a species name lowercase: *Drosophila melanogaster*.",
         },
       ],
     },
     {
       id: "where-it-applies",
-      heading: "Where APA Uses Title Case",
-      tocLabel: "Where it applies",
+      heading: "Where APA uses title case and where sentence case",
+      tocLabel: "Title or sentence case",
       blocks: [
-        {
-          type: "paragraph",
-          text: "Title case is not the default for everything in an APA paper. It applies in these places:",
-        },
         {
           type: "table",
           headers: ["Element", "Case", "Example"],
           rows: [
-            ["Paper title on the title page", "Title case", "The Effects of Sleep Loss on Working Memory"],
-            ["All five heading levels", "Title case", "Method · Participants and Procedure"],
-            ["Table and figure titles", "Title case", "Table 2 · Mean Reaction Times by Condition"],
-            ["Titles of works named in your text", "Title case", "as reported in Thinking, Fast and Slow"],
-            ["Article and chapter titles in the reference list", "Sentence case", "The effects of sleep loss on working memory"],
-            ["Journal names in the reference list", "Title case", "Journal of Experimental Psychology"],
+            ["Title of your paper", "Title case", "The Effects of Sleep Loss on Working Memory"],
+            ["Headings, levels 1–5", "Title case", "Participants and Procedure"],
+            ["Table and figure titles", "Title case", "Mean Reaction Times by Condition"],
+            ["Works named in your text", "Title case", "“Turning Frowns (and Smiles) Upside Down”"],
+            ["Journal names, everywhere", "Title case", "Journal of Latinx Psychology"],
+            ["Articles, books and reports in the reference list", "Sentence case", "The effects of sleep loss on working memory"],
           ],
         },
         {
           type: "paragraph",
-          text: "The last two rows are where most errors happen. A journal article title is sentence case in the references but title case if you name it mid-paragraph. The journal itself keeps title case in both places. [Citing Titles in APA](/blog/apa-citing-titles) works through each source type.",
-        },
-      ],
-    },
-    {
-      id: "hyphens-and-colons",
-      heading: "Hyphens, Colons, and Dashes",
-      tocLabel: "Hyphens and colons",
-      blocks: [
-        {
-          type: "paragraph",
-          text: "APA capitalizes **both** elements of a hyphenated compound. This is a genuine point of difference – AP lowercases the second element in several compounds, so the same phrase is formatted differently depending on which guide you follow.",
-        },
-        {
-          type: "table",
-          headers: ["Phrase", "APA", "AP"],
-          rows: [
-            ["self report measures", "Self-Report Measures", "Self-Report Measures"],
-            ["long term outcomes", "Long-Term Outcomes", "Long-Term Outcomes"],
-            ["e commerce growth", "E-Commerce Growth", "E-commerce Growth"],
-          ],
-        },
-        {
-          type: "paragraph",
-          text: "After a colon, the next word is always capitalized in APA, even a one-letter article. The same holds after an em dash. This overrides the 4-letter rule rather than competing with it – position wins.",
-        },
-        {
-          type: "list",
-          items: [
-            "**Working Memory: A Review of the Evidence** – \"A\" is capitalized because it opens the subtitle.",
-            "**Sleep and Cognition – An Updated Model** – \"An\" is capitalized after the dash.",
-            "**Attention in Context: The Role of Task Demands** – \"The\" is capitalized after the colon but lowercase would be correct mid-title.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "edge-cases",
-      heading: "Edge Cases Worth Checking by Hand",
-      tocLabel: "Edge cases",
-      blocks: [
-        {
-          type: "paragraph",
-          text: "A converter applies the mechanical rule correctly. These four cases still need a human read, because they depend on meaning rather than word length.",
-        },
-        {
-          type: "list",
-          items: [
-            "**Acronyms and initialisms.** APA keeps them uppercase: *The Role of BDNF in Memory*. Type them in capitals and any decent tool will leave them alone.",
-            "**Proper nouns of any length.** *Of Mice and Men* keeps \"Mice\" and \"Men\" capitalized as nouns, but a two-letter surname or place name is capitalized because it is a proper noun, not because of length.",
-            "**Species names.** Binomial names follow scientific convention, not title case: *Effects of Caffeine on Drosophila melanogaster*.",
-            "**Brand casing.** *iPhone*, *eBay*, and *macOS* keep their own capitalization even as the first word of a heading.",
-          ],
-        },
-        {
-          type: "paragraph",
-          text: "For the general rules that sit underneath every style guide, see the [capitalization rules guide](/capitalization-rules-guide?mode=title&style=apa), or run a heading through the [converter](/) and read the per-word explanation it gives.",
+          text: "The same article title therefore appears in title case in your text and in sentence case in the reference list. [Citing Titles in APA](/blog/apa-citing-titles) goes through the source types, and [APA heading levels](/blog/apa-heading-levels) shows the layout of all five levels.",
         },
       ],
     },
     {
       id: "apa-vs-others",
-      heading: "How APA Compares",
+      heading: "How APA differs from AP, Chicago and MLA",
       tocLabel: "APA vs other guides",
       blocks: [
         {
-          type: "paragraph",
-          text: "Against the other three major guides, APA sits in the middle. It capitalizes more than MLA and Chicago, and behaves almost identically to AP for the mechanical rule.",
-        },
-        {
           type: "table",
-          headers: ["Guide", "Preposition threshold", "Typical use"],
-          rows: [
-            ["APA 7", "4+ letters", "Psychology, education, social sciences"],
-            ["AP", "4+ letters", "Journalism, news, marketing copy"],
-            ["Chicago 18", "5+ letters", "Books, formal editorial work"],
-            ["MLA 9", "Never – all lowercase", "Humanities, literature, languages"],
-          ],
+          headers: ["Where they differ", "APA", "AP", "Chicago", "MLA"],
+          rows: GUIDE_COMPARISON.map(({ point, apa, ap, chicago, mla }) => [point, apa, ap, chicago, mla]),
         },
         {
           type: "paragraph",
-          text: "If you are choosing between APA and MLA for a specific paper, [MLA vs APA](/blog/mla-vs-apa-headlines) sets the two side by side on the same example titles.",
+          text: "For a paper that could follow either guide, [MLA vs APA](/blog/mla-vs-apa-headlines) compares the two. The [capitalization rules guide](/capitalization-rules-guide?mode=title&style=apa) covers all four.",
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources",
+      hideFromToc: true,
+      blocks: [
+        {
+          type: "list",
+          items: [
+            `[APA Style: title case capitalization](${APA_SOURCES.titleCase}); *Publication Manual*, 7th ed., section 6.17`,
+            `[APA Style: sentence case capitalization](${APA_SOURCES.sentenceCase})`,
+            `[APA Style: headings](${APA_SOURCES.headings}) and [sample papers](${APA_SOURCES.samplePapers})`,
+          ],
         },
       ],
     },
